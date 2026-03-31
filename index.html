@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ave Hoche Immobilier — Agence Immobilière Paris 8e</title>
+<meta name="description" content="Ave Hoche Immobilier, votre agence immobilière au 15 avenue Hoche, Paris 8e. Achat, vente, gestion locative, estimation gratuite. Réseau de +100 partenaires.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Ave Hoche Immobilier — Paris 8e">
+<meta property="og:description" content="Votre projet immobilier, notre priorité. Achat, vente, gestion locative à Paris et en Île-de-France.">
+<meta property="og:url" content="https://avehoche-immobilier.fr">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #0d0d0d;
+    --blanc: #f8f6f2;
+    --or: #c8a96e;
+    --or-clair: #e8d5b0;
+    --gris: #6b6b6b;
+    --gris-clair: #e8e5e0;
+    --fond-alt: #f0ede8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--blanc); color: var(--noir); overflow-x: hidden; }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 72px;
+    background: rgba(13,13,13,0.97);
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+    transition: box-shadow .3s;
+  }
+  header.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.3); }
+
+  .logo-wrap { display: flex; align-items: center; gap: .9rem; text-decoration: none; }
+  .logo-svg { width: 44px; height: 44px; flex-shrink: 0; }
+  .logo-main { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--blanc); letter-spacing: .02em; display: block; line-height: 1.15; }
+  .logo-sub { font-size: .56rem; font-weight: 300; color: var(--or); letter-spacing: .18em; text-transform: uppercase; display: block; margin-top: 2px; }
+
+  nav { display: flex; align-items: center; gap: 2rem; }
+  nav a { font-size: .72rem; font-weight: 500; color: rgba(248,246,242,.65); text-decoration: none; letter-spacing: .08em; text-transform: uppercase; position: relative; padding-bottom: 2px; transition: color .2s; }
+  nav a::after { content: ''; position: absolute; bottom: 0; left: 0; right: 100%; height: 1px; background: var(--or); transition: right .3s; }
+  nav a:hover::after { right: 0; }
+  nav a:hover { color: var(--or); }
+  .nav-cta { background: var(--or) !important; color: var(--noir) !important; padding: .45rem 1.2rem; border-radius: 1px; }
+  .nav-cta::after { display: none !important; }
+
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .burger span { display: block; width: 24px; height: 2px; background: var(--blanc); transition: .3s; }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav {
+    position: fixed; inset: 0; z-index: 200;
+    background: var(--noir);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+    transform: translateX(100%); transition: transform .4s ease;
+  }
+  .mobile-nav.open { transform: none; }
+  .mobile-nav a { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--blanc); text-decoration: none; transition: color .2s; }
+  .mobile-nav a:hover { color: var(--or); }
+  .mobile-nav-close { position: absolute; top: 2rem; right: 2rem; font-size: 1.5rem; cursor: pointer; background: none; border: none; color: var(--blanc); }
+
+  /* ── HERO ── */
+  #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; overflow: hidden; }
+
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 3.5rem 4rem 5rem; position: relative; }
+  .hero-left::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 0% 60%, rgba(200,169,110,.06) 0%, transparent 70%); pointer-events: none; }
+
+  .eyebrow { font-size: .62rem; color: var(--or); letter-spacing: .22em; text-transform: uppercase; margin-bottom: 1.3rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 4vw, 4.2rem); line-height: 1.08; font-weight: 700; margin-bottom: 1.5rem; }
+  h1 em { font-style: italic; color: var(--or); }
+
+  .hero-desc { font-size: .9rem; font-weight: 300; color: var(--gris); line-height: 1.75; max-width: 440px; margin-bottom: 2.5rem; }
+
+  .btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-dark { background: var(--noir); color: var(--blanc); padding: .85rem 2rem; font-size: .74rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--noir); transition: background .25s, color .25s; display: inline-block; cursor: pointer; }
+  .btn-dark:hover { background: var(--or); border-color: var(--or); color: var(--noir); }
+  .btn-outline { background: transparent; color: var(--noir); padding: .85rem 2rem; font-size: .74rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--noir); transition: background .25s, color .25s; display: inline-block; }
+  .btn-outline:hover { background: var(--noir); color: var(--blanc); }
+  .btn-outline-light { background: transparent; color: var(--blanc); padding: .85rem 2rem; font-size: .74rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 2px solid rgba(248,246,242,.4); transition: background .25s, color .25s, border-color .25s; display: inline-block; }
+  .btn-outline-light:hover { background: var(--or); border-color: var(--or); color: var(--noir); }
+
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--gris-clair); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; color: var(--or); display: block; }
+  .stat-label { font-size: .65rem; color: var(--gris); letter-spacing: .06em; }
+
+  .hero-right { position: relative; overflow: hidden; background: var(--noir); }
+  .hero-img-grid { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; }
+  .hero-img-cell { overflow: hidden; background: linear-gradient(135deg, #2d2416, #1c180f); display: flex; align-items: center; justify-content: center; font-size: .52rem; color: rgba(200,169,110,.25); letter-spacing: .1em; text-transform: uppercase; }
+  .hero-img-cell:first-child { grid-row: 1 / 3; }
+  .hero-img-cell img { width: 100%; height: 100%; object-fit: cover; opacity: .75; transition: transform .6s ease; }
+  .hero-img-cell:hover img { transform: scale(1.04); }
+
+  .hero-badge { position: absolute; bottom: 2.5rem; left: -1.2rem; background: var(--or); padding: 1.1rem 1.6rem; z-index: 5; }
+  .hero-badge strong { display: block; font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--noir); }
+  .hero-badge span { font-size: .6rem; color: rgba(0,0,0,.6); letter-spacing: .1em; text-transform: uppercase; }
+
+  /* ── SEARCH ── */
+  #search { background: var(--noir); padding: 2.5rem 5rem; position: relative; z-index: 10; }
+  .search-label { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--or); margin-bottom: 1.2rem; }
+  .search-form { display: flex; gap: 1px; background: rgba(200,169,110,.1); border: 1px solid rgba(200,169,110,.18); flex-wrap: wrap; }
+  .search-form select, .search-form input { flex: 1; min-width: 140px; padding: 1rem 1.1rem; background: rgba(255,255,255,.04); border: none; border-right: 1px solid rgba(200,169,110,.1); color: var(--blanc); font-family: 'DM Sans', sans-serif; font-size: .8rem; outline: none; appearance: none; }
+  .search-form select option { background: #1a1710; }
+  .search-form ::placeholder { color: rgba(248,246,242,.3); }
+  .search-btn { padding: 1rem 2.2rem; background: var(--or); color: var(--noir); border: none; font-family: 'DM Sans', sans-serif; font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .2s; }
+  .search-btn:hover { background: var(--or-clair); }
+
+  /* ── SECTIONS communes ── */
+  section { padding: 6rem 5rem; }
+  .section-eyebrow { font-size: .62rem; color: var(--or); letter-spacing: .22em; text-transform: uppercase; margin-bottom: .8rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; line-height: 1.15; margin-bottom: 1.1rem; }
+  .section-desc { font-size: .88rem; font-weight: 300; color: var(--gris); line-height: 1.7; max-width: 520px; margin-bottom: 3rem; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--blanc); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .svc-card { padding: 2.8rem 2.2rem; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; transition: filter .3s; }
+  .svc-card:nth-child(1) { background: linear-gradient(150deg, #1c1a10, #2a2208); }
+  .svc-card:nth-child(2) { background: linear-gradient(150deg, #10181c, #0a1520); }
+  .svc-card:nth-child(3) { background: linear-gradient(150deg, #1a100c, #240e08); }
+  .svc-card:hover { filter: brightness(1.12); }
+  .svc-tag { font-size: .6rem; color: var(--or); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1.2rem; display: block; }
+  .svc-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--blanc); margin-bottom: .7rem; }
+  .svc-card p { font-size: .76rem; color: rgba(248,246,242,.5); line-height: 1.65; margin-bottom: 1.2rem; }
+  .svc-link { font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--or); text-decoration: none; }
+  .svc-link:hover { text-decoration: underline; }
+
+  /* ── ANNONCES ── */
+  #annonces { background: var(--fond-alt); }
+  .ann-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+  .ann-header a { font-size: .74rem; color: var(--gris); text-decoration: none; border-bottom: 1px solid var(--gris-clair); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+  .ann-header a:hover { color: var(--or); border-color: var(--or); }
+  .ann-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+
+  .ann-card { background: var(--blanc); overflow: hidden; transition: transform .3s, box-shadow .3s; cursor: pointer; }
+  .ann-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+  .ann-img { aspect-ratio: 4/3; background: linear-gradient(135deg, #ddd8ce, #c8c0b0); display: flex; align-items: center; justify-content: center; font-size: .55rem; color: #a09880; letter-spacing: .1em; text-transform: uppercase; position: relative; overflow: hidden; }
+  .ann-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .ann-card:hover .ann-img img { transform: scale(1.04); }
+  .badge-exclu { position: absolute; top: .8rem; left: .8rem; background: var(--or); color: var(--noir); font-size: .56rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .65rem; }
+  .badge-coeur { position: absolute; top: .8rem; right: .8rem; background: var(--noir); color: var(--or); font-size: .56rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .65rem; }
+  .ann-body { padding: 1.3rem; }
+  .ann-loc { font-size: .62rem; color: var(--or); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4rem; }
+  .ann-title { font-family: 'Playfair Display', serif; font-size: .95rem; line-height: 1.3; margin-bottom: .7rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ann-meta { display: flex; gap: 1rem; font-size: .72rem; color: var(--gris); margin-bottom: .8rem; }
+  .ann-price { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--noir); }
+  .ann-ref { font-size: .6rem; color: #a0998f; margin-top: .15rem; }
+
+  /* placeholder API */
+  .api-placeholder { grid-column: 1 / -1; background: var(--blanc); border: 2px dashed var(--or-clair); padding: 3.5rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+  .api-placeholder-icon { font-size: 2rem; opacity: .35; }
+  .api-placeholder h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+  .api-placeholder p { font-size: .82rem; color: var(--gris); max-width: 380px; line-height: 1.6; }
+
+  /* ── ALERTE EMAIL ── */
+  #alert { background: var(--noir); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  #alert .section-title { color: var(--blanc); }
+  #alert .section-desc { color: rgba(248,246,242,.55); max-width: 100%; margin-bottom: 0; }
+  .alert-form { display: flex; flex-direction: column; gap: .85rem; }
+  .alert-form input, .alert-form select { background: rgba(255,255,255,.07); border: 1px solid rgba(200,169,110,.2); color: var(--blanc); font-family: 'DM Sans', sans-serif; font-size: .82rem; padding: .9rem 1.1rem; outline: none; transition: border-color .2s; }
+  .alert-form input:focus, .alert-form select:focus { border-color: var(--or); }
+  .alert-form ::placeholder { color: rgba(248,246,242,.3); }
+  .alert-form select option { background: #1a1710; }
+
+  /* ── ESTIMATION ── */
+  #estimation { background: var(--blanc); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; overflow: hidden; }
+  .estim-visual { position: relative; height: 480px; }
+  .estim-main { position: absolute; top: 0; left: 0; right: 3rem; bottom: 3rem; background: linear-gradient(135deg, #1a1410, #2d2016); display: flex; flex-direction: column; justify-content: flex-end; padding: 2.5rem; }
+  .estim-main h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--blanc); margin-bottom: .6rem; }
+  .estim-main p { font-size: .8rem; color: rgba(248,246,242,.55); margin-bottom: 1.4rem; line-height: 1.65; }
+  .estim-accent { position: absolute; bottom: 0; right: 0; width: 165px; background: var(--or); padding: 1.5rem; z-index: 5; text-align: center; }
+  .estim-accent strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--noir); }
+  .estim-accent span { font-size: .58rem; color: rgba(0,0,0,.6); letter-spacing: .1em; text-transform: uppercase; }
+  .steps { display: flex; flex-direction: column; gap: .8rem; margin-top: 2rem; }
+  .step { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--fond-alt); }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--or); min-width: 30px; }
+  .step-title { font-size: .82rem; font-weight: 500; margin-bottom: .18rem; }
+  .step-desc { font-size: .72rem; color: var(--gris); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--fond-alt); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .value-item { background: var(--blanc); padding: 1.3rem; border-left: 3px solid var(--or); }
+  .value-item h4 { font-family: 'Playfair Display', serif; font-size: .95rem; margin-bottom: .35rem; }
+  .value-item p { font-size: .74rem; color: var(--gris); line-height: 1.55; }
+  .about-visual { position: relative; height: 480px; }
+  .about-img-main { position: absolute; top: 0; left: 3rem; right: 0; bottom: 3rem; background: #ddd8ce; display: flex; align-items: center; justify-content: center; font-size: .62rem; color: #a09880; letter-spacing: .1em; text-transform: uppercase; overflow: hidden; }
+  .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+  .about-corner { position: absolute; bottom: 0; left: 0; width: 155px; height: 155px; background: var(--or); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .about-corner strong { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--noir); }
+  .about-corner span { font-size: .6rem; color: rgba(0,0,0,.6); letter-spacing: .1em; text-transform: uppercase; padding: 0 .5rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--noir); padding: 0; display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+  .contact-left { padding: 5rem; display: flex; flex-direction: column; justify-content: center; }
+  .contact-left .section-title { color: var(--blanc); }
+  .contact-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: .95rem; color: var(--or); margin-bottom: 2rem; }
+  .contact-infos { display: flex; flex-direction: column; gap: 1.3rem; }
+  .contact-info { display: flex; align-items: flex-start; gap: .9rem; }
+  .contact-icon { width: 38px; height: 38px; min-width: 38px; border: 1px solid rgba(200,169,110,.25); display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+  .contact-label { display: block; font-size: .62rem; color: var(--or); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .15rem; }
+  .contact-val { font-size: .88rem; color: var(--blanc); line-height: 1.5; }
+  .contact-val a { color: var(--blanc); text-decoration: none; transition: color .2s; }
+  .contact-val a:hover { color: var(--or); }
+  .contact-right { background: rgba(255,255,255,.04); padding: 5rem; border-left: 1px solid rgba(200,169,110,.1); display: flex; flex-direction: column; justify-content: center; }
+  .contact-form { display: flex; flex-direction: column; gap: .85rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+  .contact-form input, .contact-form select, .contact-form textarea { background: rgba(255,255,255,.07); border: 1px solid rgba(200,169,110,.18); color: var(--blanc); font-family: 'DM Sans', sans-serif; font-size: .82rem; padding: .9rem 1.1rem; outline: none; transition: border-color .2s; resize: none; }
+  .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--or); }
+  .contact-form ::placeholder { color: rgba(248,246,242,.28); }
+  .contact-form select option { background: #1a1710; }
+  .contact-form textarea { height: 110px; }
+
+  /* ── FOOTER ── */
+  footer { background: #060606; padding: 2.5rem 5rem; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(200,169,110,.1); flex-wrap: wrap; gap: 1.5rem; }
+  .footer-logo-wrap { display: flex; align-items: center; gap: .7rem; }
+  .footer-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--blanc); }
+  .footer-copy { font-size: .62rem; color: #555; margin-top: .4rem; }
+  .footer-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+  .footer-links a { font-size: .62rem; color: #555; text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--or); }
+  .footer-certifs { display: flex; gap: .8rem; align-items: center; }
+  .certif { border: 1px solid rgba(200,169,110,.18); padding: .3rem .7rem; font-size: .56rem; color: var(--or); letter-spacing: .12em; text-transform: uppercase; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    header { padding: 0 1.5rem; }
+    section { padding: 5rem 2.5rem; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 2.5rem 3rem; }
+    #search { padding: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .ann-grid { grid-template-columns: 1fr 1fr; }
+    #alert { padding: 4rem 2.5rem; grid-template-columns: 1fr; gap: 2.5rem; }
+    #estimation { grid-template-columns: 1fr; gap: 3rem; }
+    .estim-visual { height: 360px; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { display: none; }
+    #contact { grid-template-columns: 1fr; }
+    .contact-left, .contact-right { padding: 3.5rem 2.5rem; }
+    footer { padding: 2rem 2.5rem; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  }
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .burger { display: flex; }
+    .ann-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-values { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="document.getElementById('mobileNav').classList.remove('open')">✕</button>
+  <a href="https://www.avehoche-immobilier.fr/vente/1" onclick="document.getElementById('mobileNav').classList.remove('open')">Ventes</a>
+  <a href="https://www.avehoche-immobilier.fr/estimation" onclick="document.getElementById('mobileNav').classList.remove('open')">Estimation</a>
+  <a href="https://www.avehoche-immobilier.fr/gestion" onclick="document.getElementById('mobileNav').classList.remove('open')">Gestion</a>
+  <a href="https://www.avehoche-immobilier.fr/qui-sommes-nous" onclick="document.getElementById('mobileNav').classList.remove('open')">L'agence</a>
+  <a href="https://www.avehoche-immobilier.fr/contact" onclick="document.getElementById('mobileNav').classList.remove('open')">Contact</a>
+</nav>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <a href="/" class="logo-wrap">
+    <svg class="logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="44" height="44" fill="#c8a96e"/>
+      <text x="22" y="17" font-family="Georgia,serif" font-size="9.5" font-weight="700" fill="#0d0d0d" text-anchor="middle" letter-spacing="1">AVE</text>
+      <line x1="7" y1="21" x2="37" y2="21" stroke="#0d0d0d" stroke-width=".8" opacity=".4"/>
+      <text x="22" y="29" font-family="Georgia,serif" font-size="7.5" fill="#0d0d0d" text-anchor="middle" letter-spacing=".8">HOCHE</text>
+      <text x="22" y="37.5" font-family="Georgia,serif" font-size="5" fill="#0d0d0d" text-anchor="middle" letter-spacing=".5">IMMOBILIER</text>
+    </svg>
+    <div>
+      <span class="logo-main">Ave Hoche Immobilier</span>
+      <span class="logo-sub">Agence immobilière · Paris 8e</span>
+    </div>
+  </a>
+  <nav>
+    <a href="https://www.avehoche-immobilier.fr/vente/1">Ventes</a>
+    <a href="https://www.avehoche-immobilier.fr/estimation">Estimation</a>
+    <a href="https://www.avehoche-immobilier.fr/gestion">Gestion</a>
+    <a href="https://www.avehoche-immobilier.fr/qui-sommes-nous">L'agence</a>
+    <a href="https://www.avehoche-immobilier.fr/contact" class="nav-cta">Nous contacter</a>
+  </nav>
+  <button class="burger" onclick="document.getElementById('mobileNav').classList.add('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="eyebrow fade-up">Agence immobilière · Avenue Hoche · Paris 8e</p>
+    <h1 class="fade-up">Votre projet<br>immobilier,<br><em>notre priorité</em></h1>
+    <p class="hero-desc fade-up">Achat, vente, gestion locative, rénovation : nous mettons notre expertise au service de vos projets, qu'il s'agisse d'un premier achat, d'un changement de vie ou d'un investissement stratégique.</p>
+    <div class="btns fade-up">
+      <a href="https://www.avehoche-immobilier.fr/vente/1" class="btn-dark">Voir les annonces</a>
+      <a href="https://www.avehoche-immobilier.fr/estimation" class="btn-outline">Estimer mon bien</a>
+    </div>
+    <div class="hero-stats fade-up">
+      <div><span class="stat-num">+100</span><span class="stat-label">Partenaires</span></div>
+      <div><span class="stat-num">Paris&nbsp;8</span><span class="stat-label">Spécialiste</span></div>
+      <div><span class="stat-num">360°</span><span class="stat-label">Accompagnement</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hero-img-cell" style="grid-row:1/3">Avenue Hoche · Paris</div>
+      <div class="hero-img-cell">Paris 8e</div>
+      <div class="hero-img-cell">Haussmannien</div>
+    </div>
+    <div class="hero-badge">
+      <strong>15 av. Hoche · 75008</strong>
+      <span>Paris · Prestige</span>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div id="search">
+  <p class="search-label">Effectuez une recherche et trouvez le bien qui correspond à vos critères</p>
+  <div class="search-form">
+    <select><option>Type d'offre</option><option>Vente</option><option>Location</option></select>
+    <select><option>Type de bien</option><option>Appartement</option><option>Maison</option><option>Studio</option><option>Bureau / Commerce</option></select>
+    <input type="text" placeholder="Localisation…">
+    <input type="text" placeholder="Budget (€)">
+    <select><option>Pièces</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select>
+    <button class="search-btn">Rechercher →</button>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-eyebrow fade-up">Nos services</p>
+  <h2 class="section-title fade-up">L'agence vous propose ses services</h2>
+  <p class="section-desc fade-up">À l'écoute de chaque profil, notre équipe vous guide avec professionnalisme et discrétion, en vous apportant des solutions sur mesure adaptées à vos besoins et à vos ambitions.</p>
+  <div class="services-grid">
+    <div class="svc-card fade-up">
+      <span class="svc-tag">— Évaluation</span>
+      <h3>Estimer</h3>
+      <p>Obtenez une évaluation précise et gratuite de votre bien, basée sur les données réelles du marché parisien.</p>
+      <a href="https://www.avehoche-immobilier.fr/estimation" class="svc-link">En savoir plus →</a>
+    </div>
+    <div class="svc-card fade-up" style="transition-delay:.1s">
+      <span class="svc-tag">— Patrimoine</span>
+      <h3>Gérer</h3>
+      <p>Gestion locative complète : sélection des locataires, rédaction des baux, quittances et suivi des travaux.</p>
+      <a href="https://www.avehoche-immobilier.fr/gestion" class="svc-link">En savoir plus →</a>
+    </div>
+    <div class="svc-card fade-up" style="transition-delay:.2s">
+      <span class="svc-tag">— Acquisition</span>
+      <h3>Acheter</h3>
+      <p>Accédez à notre sélection exclusive de biens à Paris et en Île-de-France, avec un accompagnement personnalisé.</p>
+      <a href="https://www.avehoche-immobilier.fr/vente/1" class="svc-link">En savoir plus →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ANNONCES -->
+<section id="annonces">
+  <div class="ann-header fade-up">
+    <div>
+      <p class="section-eyebrow">Nos biens</p>
+      <h2 class="section-title">Nous avons sélectionné pour vous</h2>
+    </div>
+    <a href="https://www.avehoche-immobilier.fr/vente/1">Voir toutes les annonces →</a>
+  </div>
+
+  <!-- ======================================================
+       ZONE ANNONCES — à remplacer par l'appel API plus tard
+       ====================================================== -->
+  <div class="ann-grid" id="listings-container">
+
+    <div class="ann-card fade-up">
+      <div class="ann-img">Photo — Paris 8e<span class="badge-exclu">Exclusivité</span></div>
+      <div class="ann-body">
+        <p class="ann-loc">Paris (75008)</p>
+        <h3 class="ann-title">Élégant appartement — adresse prestigieuse, à deux pas du Parc Monceau et de l'Arc de Triomphe</h3>
+        <div class="ann-meta"><span>3 pièces</span><span>80,21 m²</span></div>
+        <p class="ann-price">1 070 000 €</p>
+        <p class="ann-ref">Réf. 3000-25</p>
+      </div>
+    </div>
+
+    <div class="ann-card fade-up" style="transition-delay:.08s">
+      <div class="ann-img">Photo — Paris 17e<span class="badge-exclu">Exclusivité</span></div>
+      <div class="ann-body">
+        <p class="ann-loc">Paris (75017)</p>
+        <h3 class="ann-title">Appartement d'exception rue de Courcelles, bel immeuble Haussmannien</h3>
+        <div class="ann-meta"><span>5 pièces</span><span>158,22 m²</span></div>
+        <p class="ann-price">1 840 000 €</p>
+        <p class="ann-ref">Réf. 3008</p>
+      </div>
+    </div>
+
+    <div class="ann-card fade-up" style="transition-delay:.16s">
+      <div class="ann-img">Photo — Paris 18e<span class="badge-exclu">Exclusivité</span></div>
+      <div class="ann-body">
+        <p class="ann-loc">Paris (75018)</p>
+        <h3 class="ann-title">Charmant 2 pièces au 4e étage, à deux pas de Montmartre — rue Belhomme</h3>
+        <div class="ann-meta"><span>2 pièces</span><span>38,28 m²</span></div>
+        <p class="ann-price">330 000 €</p>
+        <p class="ann-ref">Réf. 2099</p>
+      </div>
+    </div>
+
+    <div class="ann-card fade-up">
+      <div class="ann-img">Photo — Châtillon<span class="badge-exclu">Exclusivité</span></div>
+      <div class="ann-body">
+        <p class="ann-loc">Châtillon (92320)</p>
+        <h3 class="ann-title">Superbe 3 pièces avec balcon plein sud, résidence de standing — proche Mairie</h3>
+        <div class="ann-meta"><span>3 pièces</span><span>60,22 m²</span></div>
+        <p class="ann-price">379 000 €</p>
+        <p class="ann-ref">Réf. 3002 - 270325</p>
+      </div>
+    </div>
+
+    <div class="ann-card fade-up" style="transition-delay:.08s">
+      <div class="ann-img">Photo — Puteaux<span class="badge-exclu">Exclusivité</span></div>
+      <div class="ann-body">
+        <p class="ann-loc">Puteaux (92800)</p>
+        <h3 class="ann-title">Beau 2 pièces avec terrasse 11,7 m² — vue La Défense, résidence bon standing</h3>
+        <div class="ann-meta"><span>2 pièces</span><span>42,84 m²</span></div>
+        <p class="ann-price">320 000 €</p>
+        <p class="ann-ref">Réf. 3010</p>
+      </div>
+    </div>
+
+    <div class="ann-card fade-up" style="transition-delay:.16s">
+      <div class="ann-img">Photo — Épinay<span class="badge-exclu">Exclusivité</span><span class="badge-coeur">Coup de cœur</span></div>
+      <div class="ann-body">
+        <p class="ann-loc">Épinay-sur-Seine (93800)</p>
+        <h3 class="ann-title">Beau 3 pièces 60 m² avec balcon — quartier Gallieni, immeuble de standing années 70</h3>
+        <div class="ann-meta"><span>3 pièces</span><span>60,12 m²</span></div>
+        <p class="ann-price">169 000 €</p>
+        <p class="ann-ref">Réf. 3026260326</p>
+      </div>
+    </div>
+
+  </div>
+  <!-- FIN ZONE ANNONCES -->
+
+</section>
+
+<!-- ALERTE EMAIL -->
+<section id="alert">
+  <div class="fade-up">
+    <p class="section-eyebrow">Alerte e-mail</p>
+    <h2 class="section-title">Vous n'avez pas trouvé le bien correspondant à votre recherche ?</h2>
+    <p class="section-desc">Créez une alerte email et recevez les biens correspondant à vos critères directement dans votre boîte mail dès leur mise en ligne.</p>
+  </div>
+  <div class="fade-up" style="transition-delay:.15s">
+    <div class="alert-form">
+      <input type="text" placeholder="Votre nom et prénom">
+      <input type="email" placeholder="Votre adresse email">
+      <select><option>Type de bien recherché</option><option>Appartement</option><option>Maison</option><option>Studio</option><option>Bureau / Commerce</option></select>
+      <input type="text" placeholder="Budget maximum (€)">
+      <button class="btn-dark" style="border:none;cursor:pointer">Créer mon alerte →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATION -->
+<section id="estimation">
+  <div class="estim-visual fade-up">
+    <div class="estim-main">
+      <h3>Estimation gratuite<br>& sans engagement</h3>
+      <p>Notre équipe évalue votre bien avec précision grâce à sa parfaite connaissance du marché parisien et de l'Île-de-France.</p>
+      <a href="https://www.avehoche-immobilier.fr/estimation" class="btn-dark" style="font-size:.7rem;padding:.75rem 1.6rem">Demander une estimation</a>
+    </div>
+    <div class="estim-accent">
+      <strong>Gratuit</strong>
+      <span>Sans engagement</span>
+    </div>
+  </div>
+  <div class="fade-up" style="transition-delay:.15s">
+    <p class="section-eyebrow">Estimation</p>
+    <h2 class="section-title">Quelle est la valeur réelle de votre bien ?</h2>
+    <p class="section-desc">Le marché parisien est complexe et évolutif. Notre expertise de l'avenue Hoche et du 8e arrondissement nous permet de vous offrir une évaluation juste et argumentée.</p>
+    <div class="steps">
+      <div class="step"><span class="step-num">01.</span><div><p class="step-title">Analyse du marché</p><p class="step-desc">Comparaison avec les ventes récentes du secteur</p></div></div>
+      <div class="step"><span class="step-num">02.</span><div><p class="step-title">Visite de votre bien</p><p class="step-desc">Évaluation sur place par un expert agréé</p></div></div>
+      <div class="step"><span class="step-num">03.</span><div><p class="step-title">Rapport détaillé</p><p class="step-desc">Remise d'une estimation écrite et argumentée</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUI SOMMES-NOUS -->
+<section id="about">
+  <div class="fade-up">
+    <p class="section-eyebrow">Qui sommes-nous</p>
+    <h2 class="section-title">AVE HOCHE IMMOBILIER — Votre projet immobilier, notre priorité</h2>
+    <p class="section-desc" style="margin-bottom:.9rem">Achat, vente, gestion locative, rénovation : nous mettons notre expertise au service de vos projets, qu'il s'agisse d'un premier achat, d'un changement de vie ou d'un investissement stratégique.</p>
+    <p style="font-size:.85rem;font-weight:300;color:var(--gris);line-height:1.7;max-width:520px">Grâce à un réseau solide de plus de 100 partenaires en France et à l'international, nous vous offrons une visibilité étendue et un accompagnement de confiance — parce que chaque projet mérite une attention unique.</p>
+    <div class="about-values">
+      <div class="value-item"><h4>Professionnalisme</h4><p>Expertise reconnue du marché parisien et francilien.</p></div>
+      <div class="value-item"><h4>Discrétion</h4><p>Accompagnement confidentiel adapté à chaque profil.</p></div>
+      <div class="value-item"><h4>Sur-mesure</h4><p>Solutions personnalisées selon vos besoins et ambitions.</p></div>
+      <div class="value-item"><h4>Réseau</h4><p>+100 partenaires en France et à l'international.</p></div>
+    </div>
+  </div>
+  <div class="about-visual fade-up" style="transition-delay:.15s">
+    <div class="about-img-main">15 avenue Hoche · Paris 8e</div>
+    <div class="about-corner"><strong>Paris</strong><span>8e arrondissement</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left fade-up">
+    <p class="section-eyebrow">Contact</p>
+    <h2 class="section-title">Prenez contact<br>avec l'agence</h2>
+    <p class="contact-subtitle">Vous avez besoin de conseils auprès de vrais professionnels de l'immobilier ?</p>
+    <div class="contact-infos">
+      <div class="contact-info">
+        <div class="contact-icon">📍</div>
+        <div><span class="contact-label">Adresse</span><span class="contact-val">15 avenue Hoche<br>75008 Paris</span></div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-icon">📞</div>
+        <div><span class="contact-label">Téléphone</span><span class="contact-val"><a href="tel:+33187041444">01 87 04 14 44</a></span></div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-icon">✉</div>
+        <div><span class="contact-label">Email</span><span class="contact-val"><a href="mailto:samuel.nunes@avehoche-immo.fr">samuel.nunes@avehoche-immo.fr</a></span></div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-icon">f</div>
+        <div><span class="contact-label">Facebook</span><span class="contact-val"><a href="https://www.facebook.com/p/Ave-Hoche-Immobilier-100082845146757/" target="_blank" rel="noopener">Ave Hoche Immobilier</a></span></div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-icon">🔑</div>
+        <div><span class="contact-label">Espace propriétaire</span><span class="contact-val"><a href="https://www.avehoche-immobilier.fr/admin/espace_client.php" target="_blank" rel="noopener">Accéder à mon espace</a></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right fade-up" style="transition-delay:.15s">
+    <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--or);margin-bottom:1.4rem">Nous vous répondons rapidement</p>
+    <div class="contact-form">
+      <div class="form-row">
+        <input type="text" placeholder="Nom">
+        <input type="text" placeholder="Prénom">
+      </div>
+      <input type="email" placeholder="Email">
+      <input type="tel" placeholder="Téléphone">
+      <select><option>Objet de votre demande</option><option>Estimer mon bien</option><option>Mettre en vente</option><option>Mettre en location</option><option>Gestion locative</option><option>Rénovation</option><option>Renseignements</option></select>
+      <textarea placeholder="Votre message…"></textarea>
+      <button class="btn-dark" style="border:none;cursor:pointer;align-self:flex-start">Envoyer →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo-wrap">
+      <svg width="30" height="30" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" fill="#c8a96e"/><text x="22" y="17" font-family="Georgia,serif" font-size="9.5" font-weight="700" fill="#0d0d0d" text-anchor="middle" letter-spacing="1">AVE</text><line x1="7" y1="21" x2="37" y2="21" stroke="#0d0d0d" stroke-width=".8" opacity=".4"/><text x="22" y="29" font-family="Georgia,serif" font-size="7.5" fill="#0d0d0d" text-anchor="middle" letter-spacing=".8">HOCHE</text><text x="22" y="37.5" font-family="Georgia,serif" font-size="5" fill="#0d0d0d" text-anchor="middle" letter-spacing=".5">IMMOBILIER</text></svg>
+      <span class="footer-name">Ave Hoche Immobilier</span>
+    </div>
+    <p class="footer-copy">© 2026 | Tous droits réservés | 15 avenue Hoche, 75008 Paris</p>
+  </div>
+  <ul class="footer-links">
+    <li><a href="https://www.avehoche-immobilier.fr/honoraires.pdf" target="_blank">Nos honoraires</a></li>
+    <li><a href="https://www.avehoche-immobilier.fr/plan-du-site">Plan du site</a></li>
+    <li><a href="https://www.avehoche-immobilier.fr/mentions-legales">Mentions légales</a></li>
+    <li><a href="https://www.la-boite-immo.com/politique-de-gestion-des-donnees-personnelles" target="_blank">Politique RGPD</a></li>
+    <li><a href="https://www.avehoche-immobilier.fr/admin/espace_client.php" target="_blank" style="color:var(--or)">Espace propriétaire</a></li>
+  </ul>
+  <div class="footer-certifs">
+    <span class="certif">FNAIM</span>
+    <span class="certif">Galian</span>
+    <span class="certif">Interkab</span>
+  </div>
+</footer>
+
+<script>
+  // Header scroll
+  const header = document.getElementById('mainHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Fade-up au scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
