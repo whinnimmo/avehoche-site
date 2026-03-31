@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nous contacter | Ave Hoche Immobilier</title>
+<meta name="description" content="Contactez Ave Hoche Immobilier au 01 87 04 14 44. 15 avenue Hoche, 75008 Paris. Conseil personnalisé, prise de rendez-vous, estimation gratuite.">
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-layout{display:grid;grid-template-columns:1fr 1.2fr;background:var(--noir)}
+.contact-info-panel{padding:5rem;border-right:1px solid rgba(200,169,110,.1)}
+.contact-form-panel{padding:5rem;background:rgba(255,255,255,.03)}
+.contact-intro{font-size:.88rem;color:rgba(248,246,242,.6);line-height:1.8;margin-bottom:3rem;max-width:460px}
+.contact-items{display:flex;flex-direction:column;gap:1.5rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem}
+.ci-icon{width:42px;height:42px;min-width:42px;border:1px solid rgba(200,169,110,.22);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ci-label{display:block;font-size:.6rem;color:var(--or);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.2rem}
+.ci-val{font-size:.88rem;color:var(--blanc);line-height:1.5}
+.ci-val a{color:var(--blanc);text-decoration:none;transition:color .2s}
+.ci-val a:hover{color:var(--or)}
+.map-placeholder{background:linear-gradient(135deg,#1a1510,#252010);height:220px;margin-top:2.5rem;display:flex;align-items:center;justify-content:center;border:1px solid rgba(200,169,110,.12);position:relative;overflow:hidden}
+.map-placeholder p{font-size:.62rem;color:rgba(200,169,110,.4);letter-spacing:.1em;text-transform:uppercase}
+.map-badge{position:absolute;top:1rem;left:1rem;background:var(--or);padding:.4rem .8rem}
+.map-badge p{font-size:.6rem;color:var(--noir);font-weight:600;letter-spacing:.06em}
+.form-title{font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;color:var(--or);margin-bottom:1.5rem}
+@media(max-width:1024px){.contact-layout{grid-template-columns:1fr}.contact-info-panel,.contact-form-panel{padding:3rem 2.5rem}.contact-info-panel{border-right:none;border-bottom:1px solid rgba(200,169,110,.1)}}
+</style>
+</head>
+<body>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="breadcrumb"><a href="index.html">Agence immobilière à Paris 8</a> <span>›</span> Contact</p>
+    <h1>Contactez-nous pour toute <em>demande d'informations</em></h1>
+    <div class="page-hero-line"></div>
+    <p>Vous avez besoin de conseils auprès de vrais professionnels de l'immobilier ? Notre équipe est à votre écoute.</p>
+  </div>
+</div>
+
+<div class="contact-layout">
+  <div class="contact-info-panel fade-up">
+    <p class="section-eyebrow">AVENUE HOCHE IMMOBILIER</p>
+    <h2 class="section-title" style="color:var(--blanc);font-size:1.8rem">AVE HOCHE IMMOBILIER — Votre projet immobilier, notre priorité</h2>
+    <p class="contact-intro">Installée dans le 8e arrondissement de Paris, AVE HOCHE IMMOBILIER vous accompagne dans toutes les étapes de votre parcours immobilier, avec un service personnalisé et rigoureux.<br><br>À l'écoute de chaque profil, notre équipe vous guide avec professionnalisme et discrétion, en vous apportant des solutions sur mesure, adaptées à vos besoins et à vos ambitions.</p>
+
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <span class="ci-label">Téléphone</span>
+          <span class="ci-val"><a href="tel:+33187041444">01 87 04 14 44</a></span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">✉</div>
+        <div>
+          <span class="ci-label">E-mail</span>
+          <span class="ci-val"><a href="mailto:samuel.nunes@avehoche-immo.fr">samuel.nunes@avehoche-immo.fr</a></span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div>
+          <span class="ci-label">Adresse</span>
+          <span class="ci-val">15 avenue Hoche<br>75008 Paris</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon" style="font-size:.7rem;font-weight:700;letter-spacing:.05em">FB</div>
+        <div>
+          <span class="ci-label">Facebook</span>
+          <span class="ci-val"><a href="https://www.facebook.com/p/Ave-Hoche-Immobilier-100082845146757/" target="_blank" rel="noopener">Ave Hoche Immobilier</a></span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🔑</div>
+        <div>
+          <span class="ci-label">Espace propriétaire</span>
+          <span class="ci-val"><a href="https://www.avehoche-immobilier.fr/admin/espace_client.php" target="_blank" rel="noopener">Accéder à mon espace →</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-placeholder">
+      <div class="map-badge"><p>15 av. Hoche · 75008 Paris</p></div>
+      <p>Nos bureaux vous accueillent au sein d'une allée privée, dans un cadre discret et raffiné</p>
+    </div>
+  </div>
+
+  <div class="contact-form-panel fade-up" style="transition-delay:.15s">
+    <p class="form-title">Je renseigne mes coordonnées</p>
+    <div class="form-group">
+      <div class="form-row">
+        <div><span class="form-label">Nom *</span><input type="text" placeholder="Votre nom"></div>
+        <div><span class="form-label">Prénom *</span><input type="text" placeholder="Votre prénom"></div>
+      </div>
+      <div><span class="form-label">Téléphone</span><input type="tel" placeholder="Votre numéro"></div>
+      <div><span class="form-label">E-mail *</span><input type="email" placeholder="Votre email"></div>
+      <div>
+        <span class="form-label">Choisir votre demande</span>
+        <select>
+          <option>Choisir votre demande</option>
+          <option>Estimer mon bien</option>
+          <option>Mettre en vente</option>
+          <option>Mettre en location</option>
+          <option>Gestion locative</option>
+          <option>Rénovation</option>
+          <option>Conseil patrimonial</option>
+          <option>Renseignements généraux</option>
+        </select>
+      </div>
+      <div><span class="form-label">Message *</span><textarea placeholder="Votre message…"></textarea></div>
+      <div class="form-check">
+        <input type="checkbox" id="rgpd-contact">
+        <label for="rgpd-contact">J'accepte les conditions d'utilisation des données (*) *</label>
+      </div>
+      <button class="btn-dark" style="border:none;cursor:pointer;align-self:flex-start">Envoyer →</button>
+      <p class="form-rgpd">Les informations recueillies sur ce formulaire sont enregistrées dans un fichier informatisé pour la gestion de la clientèle. Conformément à la loi « informatique et libertés », vous disposez des droits d'accès, de rectification, d'effacement, d'opposition et de portabilité de vos données. Contactez-nous directement pour exercer vos droits. Consultez <a href="https://cnil.fr/fr" target="_blank" style="color:var(--or)">cnil.fr</a> pour plus d'informations.</p>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+<script>injectHeader(''); injectFooter();</script>
+</body>
+</html>
